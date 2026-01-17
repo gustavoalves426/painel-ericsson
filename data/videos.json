@@ -1,0 +1,17 @@
+[
+    {
+        "title": "Tutorial: Conversor GMS",
+        "description": "Passo a passo para converter coordenadas GMS para Decimal.",
+        "videoId": "VIDEO_ID_CONVERSOR"
+    },
+    {
+        "title": "Guia: Visualizador de Mapas",
+        "description": "Como buscar locais e usar a visualização interativa.",
+        "videoId": "VIDEO_ID_MAPAS"
+    },
+    {
+        "title": "teste",
+        "description": "Aprenda a configurar o tema escuro e verificar a versão.",
+        "videoId": "VIDEO_ID_CONFIG"
+    }
+]

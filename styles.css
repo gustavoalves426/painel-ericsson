@@ -1,0 +1,476 @@
+/* ============================================== */
+/* ESTILOS GLOBAIS E VARIÁVEIS CSS (Dashboard)    */
+/* ============================================== */
+:root {
+    --primary-color: #007AFF; /* Azul Vibrante */
+    --secondary-color: #5C5C5C; /* Cinza suave */
+    --background-color: #F7F8FA; /* Fundo limpo */
+    --card-background: #ffffff;
+    --sidebar-bg: #2C3E50; /* Azul Petróleo Escuro */
+    --sidebar-text: #ECF0F1; 
+    --active-item: #007AFF; /* Cor primária para item ativo */
+    --active-item-hover: #006EDC;
+    --text-color: #2D3748; 
+    --success-color: #34C759; 
+    --shadow: 0 6px 16px rgba(0, 0, 0, 0.08); 
+    --border-radius: 8px;
+    --font-family: 'Inter', sans-serif;
+}
+
+body {
+    font-family: var(--font-family);
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    min-height: 100vh;
+}
+
+/* ============================================== */
+/* LAYOUT PRINCIPAL E SIDEBAR                     */
+/* ============================================== */
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: 250px 1fr; 
+    min-height: 100vh;
+}
+
+.content-area {
+    padding: 30px;
+    overflow-y: auto; 
+}
+
+.main-header {
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #E5E9F0;
+}
+
+.main-header h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin: 0;
+}
+
+.container.main-content {
+    max-width: 100%; 
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Sidebar Estilo */
+.sidebar {
+    background-color: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    padding: 20px 0;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-header {
+    padding: 0 20px 20px 20px;
+    border-bottom: 1px solid #3F5367;
+    margin-bottom: 15px;
+}
+
+.sidebar-header h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    transition: background-color 0.2s;
+}
+
+.nav-item:hover {
+    background-color: var(--active-item-hover);
+}
+
+.nav-item.active {
+    background-color: var(--active-item);
+    color: white;
+}
+
+.nav-item.active:hover {
+    background-color: var(--active-item-hover);
+}
+
+/* 🛑 CORREÇÃO VISUAL DA BARRA LATERAL: Move a formatação para o <a> 🛑 */
+.nav-item a {
+    /* Garante que o ícone e o texto do link fiquem lado a lado e centralizados */
+    display: flex; 
+    align-items: center; 
+    
+    color: inherit; 
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    margin-left: 10px;
+    flex-grow: 1; 
+}
+
+/* ÍCONES: Usa o ::before no <a> para desenhar o ícone com o data-icon */
+.nav-item a::before {
+    content: attr(data-icon);
+    /* Força a renderização da fonte de ícones */
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 20px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+    margin-right: 10px;
+    opacity: 0.8;
+}
+
+/* Oculta o <span> com o texto feio do ícone (que está no HTML para o caso de o ::before falhar) */
+.material-symbols-outlined {
+    display: none; 
+}
+
+.nav-item.active a::before {
+    opacity: 1;
+}
+
+/* ============================================== */
+/* COMPONENTES DE CONTEÚDO (Cards e Formulários)  */
+/* ============================================== */
+
+/* Cartões */
+.card {
+    background-color: var(--card-background);
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    border: 1px solid #E5E9F0;
+    transition: all 0.2s ease-in-out;
+}
+
+.card h2 {
+    color: var(--text-color);
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-top: 0;
+    border-bottom: 1px solid #F0F0F0;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+/* Inputs e Formulário */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+label {
+    font-weight: 600;
+    margin-bottom: 4px;
+    display: block;
+    color: var(--secondary-color);
+    font-size: 0.9rem;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #D1D5DA;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 1rem;
+    color: var(--text-color);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input[type="text"]:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.15);
+}
+
+/* Botão Principal */
+button {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: background-color 0.2s, transform 0.1s;
+    width: 100%;
+}
+
+button:hover {
+    background-color: #006EDC;
+}
+
+/* Resultados e Mapa */
+#resultado strong {
+    color: var(--success-color);
+    font-weight: 700;
+    font-size: 1.05em;
+}
+
+.map-frame-container {
+    margin-top: 15px;
+    border-top: 1px solid #F0F0F0;
+    padding-top: 15px;
+}
+
+.map-label {
+    font-weight: 600;
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+iframe {
+    width: 100%;
+    height: 350px; 
+    border: 1px solid #D1D5DA;
+    border-radius: 6px;
+}
+
+/* Estilos de Download */
+.download-button {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--success-color);
+    color: white;
+    padding: 10px 15px;
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 10px;
+    transition: background-color 0.2s;
+}
+
+.download-button:hover {
+    background-color: #2b9948;
+}
+
+.download-button .material-symbols-outlined {
+    /* Ocultamos o <span> aqui também, pois o ::before do <a> faz o trabalho */
+    display: none; 
+}
+
+/* ============================================== */
+/* RESPONSIVIDADE                                 */
+/* ============================================== */
+@media (max-width: 900px) {
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr; 
+    }
+    .sidebar {
+        padding: 15px 0;
+    }
+    .sidebar-header {
+        display: none; 
+    }
+    .sidebar-nav ul {
+        display: flex;
+        overflow-x: auto; 
+        padding: 0 10px;
+    }
+    .nav-item {
+        flex-shrink: 0; 
+        padding: 8px 12px;
+        margin: 0 5px;
+        /* Alinhamento no mobile */
+        flex-direction: column;
+        text-align: center;
+    }
+    .nav-item a {
+        font-size: 0.8rem;
+        margin-left: 0;
+        margin-top: 4px;
+        display: block; /* Remove o flex no mobile para o link */
+    }
+    .nav-item a::before {
+        margin-right: 0;
+        /* Garante que o ícone fique centralizado no modo mobile */
+        display: block; 
+    }
+    .content-area {
+        padding: 20px;
+    }
+}
+@media (min-width: 650px) {
+    .input-group {
+        flex-direction: row;
+        gap: 20px;
+    }
+    .input-group div {
+        flex: 1;
+    }
+}
+
+
+/* ============================================== */
+/* AJUSTE FINAL PARA BARRAS SEM ÍCONES           */
+/* ============================================== */
+
+/* Remove qualquer tentativa de gerar ícone */
+.nav-item a::before {
+    content: none !important;
+}
+
+/* Garante alinhamento simples no link (lado a lado e centralizado) */
+.nav-item a {
+    display: block; /* Volta para o display padrão */
+    align-items: initial;
+    padding: 0; /* Remove padding interno do link, se houver */
+    margin-left: 0;
+}
+
+/* Garante que o item da lista (li) se comporte corretamente */
+.nav-item {
+    display: block;
+}
+
+/* ============================================== */
+/* DARK MODE (Tema Escuro)                        */
+/* ============================================== */
+
+body.dark-mode {
+    --primary-color: #79A6FF;
+    --secondary-color: #B0B0B0;
+    --background-color: #1A1A1A; /* Fundo escuro */
+    --card-background: #2D2D2D; /* Fundo dos cards escuro */
+    --sidebar-bg: #111111;
+    --sidebar-text: #F7F7F7;
+    --active-item: #79A6FF;
+    --active-item-hover: #6085D3;
+    --text-color: #F7F7F7;
+    --success-color: #34C759;
+    --shadow: 0 6px 16px rgba(255, 255, 255, 0.08);
+}
+
+body.dark-mode .main-header {
+    border-bottom: 1px solid #3F3F3F;
+}
+
+body.dark-mode .card {
+    border: 1px solid #3F3F3F;
+}
+
+/* ============================================== */
+/* DARK MODE (Tema Escuro) e Persistência         */
+/* ============================================== */
+
+body.dark-mode {
+    --primary-color: #79A6FF; /* Azul mais claro para Dark Mode */
+    --secondary-color: #B0B0B0;
+    --background-color: #1A1A1A; /* Fundo escuro */
+    --card-background: #2D2D2D; /* Fundo dos cards escuro */
+    --sidebar-bg: #111111;
+    --sidebar-text: #F7F7F7;
+    --active-item: #79A6FF;
+    --active-item-hover: #6085D3;
+    --text-color: #F7F7F7;
+    --success-color: #34C759;
+    --shadow: 0 6px 16px rgba(255, 255, 255, 0.08);
+}
+
+body.dark-mode .main-header {
+    border-bottom: 1px solid #3F3F3F;
+}
+
+body.dark-mode .card {
+    border: 1px solid #3F3F3F;
+}
+
+/* ============================================== */
+/* ESTILO MELHORADO PARA SELECT (Seleção de Tema) */
+/* ============================================== */
+
+select {
+    /* Reseta aparência nativa do navegador */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    
+    /* Estilo do container */
+    padding: 10px 30px 10px 15px; 
+    border: 1px solid #D1D5DA;
+    border-radius: var(--border-radius);
+    background-color: var(--card-background);
+    color: var(--text-color);
+    font-size: 1rem;
+    cursor: pointer;
+    outline: none;
+    
+    /* Posição do ícone de seta (SVG inline) */
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2012%2012%22%3E%3Cpath%20d%3D%22M10%204L6%208L2%204%20H10Z%22%20fill%3D%22%232D3748%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    transition: border-color 0.3s, background-color 0.3s, color 0.3s;
+    /* Define largura para o exemplo específico */
+    width: 200px; 
+}
+
+select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.2);
+}
+
+/* Estilo do Select no Tema Escuro */
+body.dark-mode select {
+    border: 1px solid #3F3F3F;
+    background-color: #2D2D2D;
+    color: var(--text-color);
+    /* Inverte a cor da seta para claro no dark mode */
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2012%2012%22%3E%3Cpath%20d%3D%22M10%204L6%208L2%204%20H10Z%22%20fill%3D%22%23F7F7F7%22%2F%3E%3C%2Fsvg%3E");
+}
+/* ============================================== */
+/* AJUSTES PARA TREINAMENTOS (Busca e Scroll)     */
+/* ============================================== */
+
+/* Container para a barra de rolagem dos vídeos */
+.videos-container {
+    height: 600px; /* Altura fixa para o scroll (ajuste conforme a necessidade) */
+    overflow-y: auto; /* Adiciona a barra de rolagem vertical */
+    padding-right: 10px; /* Espaço para a barra de rolagem não cortar o conteúdo */
+}
+
+/* Estilo do campo de busca */
+.search-input-group {
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #E5E9F0;
+}
+
+.search-input-group input[type="text"] {
+    width: 100%;
+    padding: 10px 15px;
+    font-size: 1rem;
+}
+
+/* Layout dos itens de vídeo para a busca */
+.videos-list {
+    display: grid; 
+    gap: 20px; 
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
