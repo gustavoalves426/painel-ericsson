@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treinamentos - Ericsson Projects</title>
+    
+    <link rel="stylesheet" href="../../styles.css"> 
+    <link href="http://googleusercontent.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>🛠️ Ericsson Projects</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item">
+                        <a href="../../index.html">Dashboard Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../conversao_de_coordenadas/index.html">Conversor GMS</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../map_viewer/index.html">Visualizador de Mapas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../downloads/index.html">Download Python Apps</a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="#">Treinamentos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../configuracoes/index.html">Configurações</a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content-area">
+            
+            <header class="main-header">
+                <h2>📚 Treinamentos e Documentação</h2>
+            </header>
+
+            <div class="container main-content">
+                
+                <div class="card training-card">
+                    <h2>Vídeos de Treinamento</h2>
+                    
+                    <div class="search-input-group">
+                        <label for="videoSearch">Buscar Vídeo por Título:</label>
+                        <input type="text" id="videoSearch" onkeyup="filterVideos()" placeholder="Digite o nome do tutorial...">
+                    </div>
+
+                    <div class="videos-container">
+                        <div id="videosList" class="videos-list">
+                            
+                            <div class="video-item">
+                                <h3 class="video-title" style="font-size: 1.1rem; color: var(--primary-color); margin-bottom: 10px;">Tutorial: Conversor GMS</h3>
+                                <iframe 
+                                    style="width: 100%; height: 200px; border: none; border-radius: var(--border-radius);"
+                                    src="http://www.youtube-nocookie.com/embed/VIDEO_ID_CONVERSOR" 
+                                    frameborder="0" 
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                    allowfullscreen>
+                                </iframe>
+                                <p style="font-size: 0.9rem; color: var(--secondary-color);">Passo a passo para converter coordenadas GMS para Decimal.</p>
+                            </div>
+
+                            <div class="video-item">
+                                <h3 class="video-title" style="font-size: 1.1rem; color: var(--primary-color); margin-bottom: 10px;">Guia: Visualizador de Mapas</h3>
+                                <iframe 
+                                    style="width: 100%; height: 200px; border: none; border-radius: var(--border-radius);"
+                                    src="http://www.youtube-nocookie.com/embed/VIDEO_ID_MAPAS" 
+                                    frameborder="0" 
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                    allowfullscreen>
+                                </iframe>
+                                <p style="font-size: 0.9rem; color: var(--secondary-color);">Como buscar locais e usar a visualização interativa.</p>
+                            </div>
+                            
+                            <div class="video-item">
+                                <h3 class="video-title" style="font-size: 1.1rem; color: var(--primary-color); margin-bottom: 10px;">Setup Inicial de Scripts Python</h3>
+                                <iframe 
+                                    style="width: 100%; height: 200px; border: none; border-radius: var(--border-radius);"
+                                    src="http://www.youtube-nocookie.com/embed/VIDEO_ID_SETUP" 
+                                    frameborder="0" 
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                    allowfullscreen>
+                                </iframe>
+                                <p style="font-size: 0.9rem; color: var(--secondary-color);">Vídeo explicativo sobre a primeira execução do Launcher.</p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card documentation-card">
+                    <h2>Links de Documentação</h2>
+                    <p style="color: var(--secondary-color);">Acesse documentações internas e externas relevantes para os projetos Ericsson.</p>
+                    
+                    <ul style="list-style-type: none; padding: 0; margin-top: 20px;">
+                        <li style="margin-bottom: 10px;">
+                            <a href="#" target="_blank" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">
+                                🔗 Guia Rápido de Instalação e Configuração (Substitua esta URL)
+                            </a>
+                        </li>
+                        <li style="margin-bottom: 10px;">
+                            <a href="#" target="_blank" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">
+                                🔗 Manual Técnico: Análise e Interpretação de Logs (Substitua esta URL)
+                            </a>
+                        </li>
+                        <li style="margin-bottom: 10px;">
+                            <a href="#" target="_blank" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">
+                                🔗 Padrões de Projeto e Desenvolvimento de Automação (Substitua esta URL)
+                            </a>
+                        </li>
+                        <li style="margin-bottom: 10px;">
+                            <a href="#" target="_blank" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">
+                                🔗 Link Externo: Portal Oficial de Suporte Ericsson (Substitua esta URL)
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+            </div>
+
+        </main>
+    </div>
+    
+    <script src="../../theme.js"></script> 
+    <script src="script.js"></script> 
+</body>
+</html>

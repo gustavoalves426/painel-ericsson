@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualizador de Mapas - Ericsson Projects</title>
+    
+    <link rel="stylesheet" href="../../styles.css"> 
+    <link href="http://googleusercontent.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>🛠️ Ericsson Projects</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item">
+                        <a href="../../index.html">Dashboard Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../conversao_de_coordenadas/index.html">Conversor GMS</a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="#">Visualizador de Mapas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../downloads/index.html">Download Python Apps</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../treinamentos/index.html">Treinamentos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../configuracoes/index.html">Configurações</a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content-area">
+            
+            <header class="main-header">
+                <h2>Visualizador de Mapas (Busca por Endereço/Coordenadas)</h2>
+            </header>
+
+            <div class="container main-content">
+                
+                <div class="card form-card">
+                    <h2>Buscar Local</h2>
+                    <p style="color: var(--secondary-color);">Digite um endereço ou coordenadas decimais (Ex: -23.5505, -46.6333).</p>
+                    
+                    <div class="input-group">
+                        <div>
+                            <label for="localizacao">Endereço/Coordenadas</label>
+                            <input type="text" id="localizacao" placeholder="Ex: Av. Faria Lima, 300 ou -23.50, -46.63" value="-23.50283, -46.57124">
+                        </div>
+                    </div>
+
+                    <button onclick="buscarNoMapa()">Buscar e Visualizar</button>
+                </div>
+
+                <div class="card result-card">
+                    <h2>Mapa Interativo</h2>
+                    <p style="color: var(--secondary-color);">O mapa será carregado abaixo após a busca.</p>
+                    
+                    <div class="map-frame-container">
+                        <iframe id="mapViewer" loading="lazy" allowfullscreen style="height: 500px;"></iframe>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+    
+    <script src="../../theme.js"></script> 
+    <script src="script.js"></script> 
+</body>
+</html>

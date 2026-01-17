@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações - Ericsson Projects</title>
+    
+    <link rel="stylesheet" href="../../styles.css"> 
+    <link href="http://googleusercontent.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>🛠️ Ericsson Projects</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item">
+                        <a href="../../index.html">Dashboard Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../conversao_de_coordenadas/index.html">Conversor GMS</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../map_viewer/index.html">Visualizador de Mapas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../downloads/index.html">Download Python Apps</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../treinamentos/index.html">Treinamentos</a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="#">Configurações</a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content-area">
+            
+            <header class="main-header">
+                <h2>⚙️ Configurações do Sistema</h2>
+            </header>
+
+            <div class="container main-content">
+                
+                <div class="card settings-card">
+                    <h2>Aparência</h2>
+                    <p style="color: var(--secondary-color);">Alterne entre os temas Claro e Escuro para melhor conforto visual.</p>
+                    
+                    <div class="input-group" style="display: block; margin-top: 20px;">
+                        <label for="theme-toggle">Selecionar Tema:</label>
+                        <select id="theme-toggle" onchange="toggleTheme()">
+                            <option value="light">Tema Claro</option>
+                            <option value="dark">Tema Escuro</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="card settings-card">
+                    <h2>Informações e Suporte</h2>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <h3 style="font-size: 1.1rem; color: var(--primary-color); margin-top: 0; margin-bottom: 5px;">Versão da Aplicação</h3>
+                        <p id="app-version" style="font-weight: bold; margin: 0;">v1.0.2 (Beta)</p>
+                        <p style="color: var(--secondary-color); font-size: 0.9rem; margin: 5px 0 0 0;">Última Atualização: Novembro 2025</p>
+                    </div>
+                    
+                    <div>
+                        <h3 style="font-size: 1.1rem; color: var(--primary-color); margin-top: 20px; margin-bottom: 5px;">Ajuda e Suporte</h3>
+                        <p style="margin: 5px 0;">Para dúvidas e sugestões, contate a equipe de desenvolvimento.</p>
+                        <ul style="list-style-type: none; padding: 0;">
+                            <li><a href="mailto:suporte@ericssonprojects.com" style="color: var(--primary-color); text-decoration: none;">Email de Suporte</a></li>
+                            <li><a href="#" style="color: var(--primary-color); text-decoration: none;">Documentação Online (Em breve)</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+            </div>
+
+        </main>
+    </div>
+    
+    <script src="../../theme.js"></script> 
+</body>
+</html>

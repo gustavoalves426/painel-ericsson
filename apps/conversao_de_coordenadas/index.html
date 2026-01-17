@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor GMS - Ericsson Projects</title>
+    
+    <link rel="stylesheet" href="../../styles.css"> 
+    <link href="http://googleusercontent.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>🛠️ Ericsson Projects</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item">
+                        <a href="../../index.html">Dashboard Home</a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="#">Conversor GMS</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../map_viewer/index.html">Visualizador de Mapas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../downloads/index.html">Download Python Apps</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../treinamentos/index.html">Treinamentos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../configuracoes/index.html">Configurações</a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content-area">
+            
+            <header class="main-header">
+                <h2>Conversor de Coordenadas (GMS para Decimal)</h2>
+            </header>
+
+            <div class="container main-content">
+                
+                <div class="card form-card">
+                    <div class="input-group">
+                        <div>
+                            <label for="latitudeGMS">Latitude (GMS)</label>
+                            <input type="text" id="latitudeGMS" placeholder="Ex: 23° 30' 10,19 ou 23 30 10.19" value="23° 30' 10,19">
+                        </div>
+                        <div>
+                            <label for="longitudeGMS">Longitude (GMS)</label>
+                            <input type="text" id="longitudeGMS" placeholder="Ex: 46° 34' 16,46 ou 46 34 16.46" value="46° 34' 16,46">
+                        </div>
+                    </div>
+
+                    <button onclick="converterCoordenadas()">Converter e Visualizar no Mapa</button>
+                </div>
+
+                <div class="card result-card" id="resultadoCard" style="display: none;">
+                    <h2>✨ Resultado da Conversão</h2>
+                    
+                    <div id="resultado">
+                        </div>
+
+                    <div class="map-frame-container">
+                        <p class="map-label">Visualização Interativa:</p>
+                        <iframe id="mapFrame" loading="lazy" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+    
+    <script src="../../theme.js"></script> 
+    <script src="script.js"></script>
+</body>
+</html>
