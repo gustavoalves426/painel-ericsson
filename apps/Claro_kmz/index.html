@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador KMZ Avançado - Engenharia Claro</title>
+    <!-- Tailwind CSS para um visual moderno e limpo -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- JSZip para compactar o KML em KMZ direto no navegador -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans min-h-screen p-6">
+
+    <div class="max-w-7xl mx-auto space-y-6">
+        
+        <!-- Cabeçalho -->
+        <header class="bg-slate-800 border-b border-slate-700 p-6 rounded-xl shadow-lg">
+            <h1 class="text-2xl font-bold text-cyan-400">Automação de KMZ</h1>
+            <p class="text-slate-400 text-sm mt-1">Configure o site, gerencie quais setores estão ativos, defina as cores individuais e baixe o arquivo personalizado.</p>
+            <a href="../../index.html"><button type="button" style="border: 5px; background-color: rgba(240, 248, 255, 0.219); border-radius: 10px; 
+            width: 200px; height: 30px;">Voltar Menu Principal</button></a>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- Painel de Cadastro (Esquerda) -->
+            <div class="lg:col-span-6 bg-slate-800 p-6 rounded-xl shadow-lg border border-slate-700 space-y-4">
+                <h2 class="text-lg font-semibold text-slate-200 border-b border-slate-700 pb-2">Dados do Site e Arquivo</h2>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 uppercase">Nome / ID do Site</label>
+                        <input type="text" id="siteId" value="SP_CLARO_001" oninput="atualizarNomeArquivo()" class="w-full mt-1 bg-slate-900 border border-slate-700 rounded px-3 py-2 text-sm focus:outline-none focus:border-cyan-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 uppercase">Nome do Arquivo Saída (.kmz)</label>
+                        <input type="text" id="nomeArquivo" value="SP_CLARO_001_projeto_claro" class="w-full mt-1 bg-slate-900 border border-slate-700 rounded px-3 py-2 text-sm focus:outline-none focus:border-cyan-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 uppercase">Latitude</label>
+                        <input type="number" id="lat" value="-23.550520" step="any" oninput="processarDados()" class="w-full mt-1 bg-slate-900 border border-slate-700 rounded px-3 py-2 text-sm focus:outline-none focus:border-cyan-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 uppercase">Longitude</label>
+                        <input type="number" id="lon" value="-46.633309" step="any" oninput="processarDados()" class="w-full mt-1 bg-slate-900 border border-slate-700 rounded px-3 py-2 text-sm focus:outline-none focus:border-cyan-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 uppercase">Raio (metros)</label>
+                        <input type="number" id="raio" value="400" step="50" oninput="processarDados()" class="w-full mt-1 bg-slate-900 border border-slate-700 rounded px-3 py-2 text-sm focus:outline-none focus:border-cyan-500">
+                    </div>
+                </div>
+
+                <h2 class="text-lg font-semibold text-slate-200 border-b border-slate-700 pb-2 pt-2">Configuração dos Setores</h2>
+                
+                <!-- Cabeçalho da Tabela de Setores -->
+                <div class="grid grid-cols-12 gap-2 text-xs font-medium text-slate-400 uppercase text-center border-b border-slate-700 pb-1">
+                    <div class="col-span-3 text-left">Ativar / Setor</div>
+                    <div class="col-span-5">Azimute (0-360°)</div>
+                    <div class="col-span-4">Cor da Linha</div>
+                </div>
+
+                <!-- Lista de 8 setores dinâmicos -->
+                <div class="space-y-2 max-h-[320px] overflow-y-auto pr-1">
+                    <!-- Setor 1 -->
+                    <div class="grid grid-cols-12 gap-2 items-center bg-slate-900 p-2 rounded border border-slate-700">
+                        <div class="col-span-3 flex items-center gap-2">
+                            <input type="checkbox" id="chk1" checked onchange="processarDados()" class="w-4 h-4 rounded text-cyan-500 bg-slate-800 border-slate-600 focus:ring-0 cursor-pointer">
+                            <span class="text-xs font-semibold text-slate-300">Setor 1</span>
+                        </div>
+                        <div class="col-span-5">
+                            <input type="number" id="az1" value="0" min="0" max="360" oninput="processarDados()" class="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1 text-center text-sm focus:outline-none focus:border-cyan-500">
+                        </div>
+                        <div class="col-span-4 flex justify-center">
+                            <input type="color" id="cor1" value="#ff0000" onchange="processarDados()" class="w-12 h-7 rounded border-0 bg-transparent cursor-pointer">
+                        </div>
+                    </div>
+                    <!-- Setor 2 -->
+                    <div class="grid grid-cols-12 gap-2 items-center bg-slate-900 p-2 rounded border border-slate-700">
+                        <div class="col-span-3 flex items-center gap-2">
+                            <input type="checkbox" id="chk2" checked onchange="processarDados()" class="w-4 h-4 rounded text-cyan-500 bg-slate-800 border-slate-600 focus:ring-0 cursor-pointer">
+                            <span class="text-xs font-semibold text-slate-300">Setor 2</span>
+                        </div>
+                        <div class="col-span-5">
+                            <input type="number" id="az2" value="45" min="0" max="360" oninput="processarDados()" class="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1 text-center text-sm focus:outline-none focus:border-cyan-500">
+                        </div>
+                        <div class="col-span-4 flex justify-center">
+                            <input type="color" id="cor2" value="#ff7700" onchange="processarDados()" class="w-12 h-7 rounded border-0 bg-transparent cursor-pointer">
+                        </div>
+                    </div>
+                    <!-- Setor 3 -->
+                    <div class="grid grid-cols-12 gap-2 items-center bg-slate-900 p-2 rounded border border-slate-700">
+                        <div class="col-span-3 flex items-center gap-2">
+                            <input type="checkbox" id="chk3" checked onchange="processarDados()" class="w-4 h-4 rounded text-cyan-500 bg-slate-800 border-slate-600 focus:ring-0 cursor-pointer">
+                            <span class="text-xs font-semibold text-slate-300">Setor 3</span>
+                        </div>
+                        <div class="col-span-5">
+                            <input type="number" id="az3" value="90" min="0" max="360" oninput="processarDados()" class="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1 text-center text-sm focus:outline-none focus:border-cyan-500">
+                        </div>
+                        <div class="col-span-4 flex justify-center">
+                            <input type="color" id="cor3" value="#ffff00" onchange="processarDados()" class="w-12 h-7 rounded border-0 bg-transparent cursor-pointer">
+                        </div>
+                    </div>
+                    <!-- Setor 4 -->
+                    <div class="grid grid-cols-12 gap-2 items-center bg-slate-900 p-2 rounded border border-slate-700">
+                        <div class="col-span-3 flex items-center gap-2">
+                            <input type="checkbox" id="chk4" checked onchange="processarDados()" class="w-4 h-4 rounded text-cyan-500 bg-slate-800 border-slate-600 focus:ring-0 cursor-pointer">
+                            <span class="text-xs font-semibold text-slate-300">Setor 4</span>
+                        </div>
+                        <div class="col-span-5">
+                            <input type="number" id="az4" value="135" min="0" max="360" oninput="processarDados()" class="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1 text-center text-sm focus:outline-none focus:border-cyan-500">
+                        </div>
+                        <div class="col-span-4 flex justify-center">
+                            <input type="color" id="cor4" value="#00ff00" onchange="processarDados()" class="w-12 h-7 rounded border-0 bg-transparent cursor-pointer">
+                        </div>
+                    </div>
+                    <!-- Setor 5 -->
+                    <div class="grid grid-cols-12 gap-2 items-center bg-slate-900 p-2 rounded border border-slate-700">
+                        <div class="col-span-3 flex items-center gap-2">
+                            <input type="checkbox" id="chk5" onchange="processarDados()" class="w-4 h-4 rounded text-cyan-500 bg-slate-800 border-slate-600 focus:ring-0 cursor-pointer">
+                            <span class="text-xs font-semibold text-slate-300">Setor 5</span>
+                        </div>
+                        <div class="col-span-5">
+                            <input type="number" id="az5" value="180" min="0" max="360" oninput="processarDados()" class="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1 text-center text-sm focus:outline-none focus:border-cyan-500">
+                        </div>
+                        <div class="col-span-4 flex justify-center">
+                            <input type="color" id="cor5" value="#00ffff" onchange="processarDados()" class="w-12 h-7 rounded border-0 bg-transparent cursor-pointer">
+                        </div>
+                    </div>
+                    <!-- Setor 6 -->
+                    <div class="grid grid-cols-12 gap-2 items-center bg-slate-900 p-2 rounded border border-slate-700">
+                        <div class="col-span-3 flex items-center gap-2">
+                            <input type="checkbox" id="chk6" onchange="processarDados()" class="w-4 h-4 rounded text-cyan-500 bg-slate-800 border-slate-600 focus:ring-0 cursor-pointer">
+                            <span class="text-xs font-semibold text-slate-300">Setor 6</span>
+                        </div>
+                        <div class="col-span-5">
+                            <input type="number" id="az6" value="225" min="0" max="360" oninput="processarDados()" class="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1 text-center text-sm focus:outline-none focus:border-cyan-500">
+                        </div>
+                        <div class="col-span-4 flex justify-center">
+                            <input type="color" id="cor6" value="#0000ff" onchange="processarDados()" class="w-12 h-7 rounded border-0 bg-transparent cursor-pointer">
+                        </div>
+                    </div>
+                    <!-- Setor 7 -->
+                    <div class="grid grid-cols-12 gap-2 items-center bg-slate-900 p-2 rounded border border-slate-700">
+                        <div class="col-span-3 flex items-center gap-2">
+                            <input type="checkbox" id="chk7" onchange="processarDados()" class="w-4 h-4 rounded text-cyan-500 bg-slate-800 border-slate-600 focus:ring-0 cursor-pointer">
+                            <span class="text-xs font-semibold text-slate-300">Setor 7</span>
+                        </div>
+                        <div class="col-span-5">
+                            <input type="number" id="az7" value="270" min="0" max="360" oninput="processarDados()" class="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1 text-center text-sm focus:outline-none focus:border-cyan-500">
+                        </div>
+                        <div class="col-span-4 flex justify-center">
+                            <input type="color" id="cor7" value="#ff00ff" onchange="processarDados()" class="w-12 h-7 rounded border-0 bg-transparent cursor-pointer">
+                        </div>
+                    </div>
+                    <!-- Setor 8 -->
+                    <div class="grid grid-cols-12 gap-2 items-center bg-slate-900 p-2 rounded border border-slate-700">
+                        <div class="col-span-3 flex items-center gap-2">
+                            <input type="checkbox" id="chk8" onchange="processarDados()" class="w-4 h-4 rounded text-cyan-500 bg-slate-800 border-slate-600 focus:ring-0 cursor-pointer">
+                            <span class="text-xs font-semibold text-slate-300">Setor 8</span>
+                        </div>
+                        <div class="col-span-5">
+                            <input type="number" id="az8" value="315" min="0" max="360" oninput="processarDados()" class="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1 text-center text-sm focus:outline-none focus:border-cyan-500">
+                        </div>
+                        <div class="col-span-4 flex justify-center">
+                            <input type="color" id="cor8" value="#ffffff" onchange="processarDados()" class="w-12 h-7 rounded border-0 bg-transparent cursor-pointer">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <button onclick="exportarKMZ()" class="w-full bg-cyan-500 hover:bg-cyan-600 text-slate-950 font-bold py-3 px-4 rounded transition cursor-pointer text-center text-sm uppercase tracking-wider">
+                        📦 Baixar Arquivo KMZ Configurado
+                    </button>
+                </div>
+            </div>
+
+            <!-- Painel de Pré-visualização Gráfica e KML (Direita) -->
+            <div class="lg:col-span-6 flex flex-col gap-6">
+                
+                <!-- Gráfico de Direção das Antenas (Radar) -->
+                <div class="bg-slate-800 p-6 rounded-xl shadow-lg border border-slate-700 flex flex-col items-center">
+                    <h3 class="text-sm font-semibold text-slate-300 w-full mb-4 text-left uppercase tracking-wider">Diagrama de Orientação (Apenas Ativos)</h3>
+                    <div class="relative bg-slate-900 rounded-full border-2 border-slate-700 p-2 shadow-inner">
+                        <canvas id="radarCanvas" width="300" height="300"></canvas>
+                    </div>
+                </div>
+
+                <!-- Janela de Inspeção do KML -->
+                <div class="bg-slate-800 p-6 rounded-xl shadow-lg border border-slate-700 flex-1 flex flex-col">
+                    <h3 class="text-sm font-semibold text-slate-300 mb-2 uppercase tracking-wider">Estrutura KML Gerada</h3>
+                    <textarea id="kmlOutput" readonly class="w-full flex-1 min-h-[150px] bg-slate-900 border border-slate-700 rounded p-3 font-mono text-xs text-emerald-400 focus:outline-none resize-none"></textarea>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Script de Processamento Lógico -->
+    <script>
+        const RAIO_TERRA = 6371000;
+
+        // Auxiliar para sincronizar o input do ID do site com a sugestão de nome do arquivo
+        function atualizarNomeArquivo() {
+            const siteId = document.getElementById('siteId').value.trim();
+            document.getElementById('nomeArquivo').value = siteId ? `${siteId}_projeto_claro` : "setores_claro";
+            processarDados();
+        }
+
+        // Converte a cor Hexadecimal (#ff0000) do HTML para o formato Hex aceito pelo KML (aabbggrr)
+        function converterHexParaKmlColor(hexStr) {
+            // Remove o caractere '#' se existir
+            const limpo = hexStr.replace('#', '');
+            const r = limpo.substring(0, 2);
+            const g = limpo.substring(2, 4);
+            const b = limpo.substring(4, 6);
+            const opacidade = "ff"; // 100% visível
+            return `${opacidade}${b}${g}${r}`; // Inverte a ordem das cores para o padrão KML
+        }
+
+        // Função trigonométrica para calcular o ponto de destino final da linha de azimute
+        function calcularDestino(lat, lon, azimute, distanciaMetros) {
+            const brng = (azimute * Math.PI) / 180;
+            const lat1 = (lat * Math.PI) / 180;
+            const lon1 = (lon * Math.PI) / 180;
+            const dR = distanciaMetros / RAIO_TERRA;
+
+            const lat2 = Math.asin(Math.sin(lat1) * Math.cos(dR) + Math.cos(lat1) * Math.sin(dR) * Math.cos(brng));
+            const lon2 = lon1 + Math.atan2(Math.sin(brng) * Math.sin(dR) * Math.cos(lat1), Math.cos(dR) - Math.sin(lat1) * Math.sin(lat2));
+
+            return {
+                lat: (lat2 * 180) / Math.PI,
+                lon: (lon2 * 180) / Math.PI
+            };
+        }
+
+        // Recupera de forma condicional apenas os setores que estão ativos
+        function obterDadosFormulario() {
+            const setores = [];
+            for (let i = 1; i <= 8; i++) {
+                const ativo = document.getElementById(`chk${i}`).checked;
+                if (ativo) {
+                    const az = parseFloat(document.getElementById(`az${i}`).value);
+                    const cor = document.getElementById(`cor${i}`).value;
+                    setores.push({
+                        id: i,
+                        azimute: isNaN(az) ? 0 : az,
+                        corHex: cor,
+                        corKml: converterHexParaKmlColor(cor)
+                    });
+                }
+            }
+
+            return {
+                siteId: document.getElementById('siteId').value,
+                nomeArquivo: document.getElementById('nomeArquivo').value,
+                lat: parseFloat(document.getElementById('lat').value),
+                lon: parseFloat(document.getElementById('lon').value),
+                raio: parseFloat(document.getElementById('raio').value),
+                setores: setores
+            };
+        }
+
+        // Monta o arquivo XML estruturado no formato KML injetando estilos individuais de cor por setor
+        function gerarKML(dados) {
+            let kml = `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2">\n<Document>\n  <name>${dados.siteId} - Setores Claro</name>\n`;
+            
+            // Injeta as tags de estilo de forma dinâmica para cada setor ativo detectado
+            dados.setores.forEach(s => {
+                kml += `  <Style id="estilo_setor_${s.id}">\n    <LineStyle>\n      <color>${s.corKml}</color>\n      <width>4</width>\n    </LineStyle>\n  </Style>\n`;
+            });
+
+            // Adiciona o marcador central
+            kml += `  <Placemark>\n    <name>${dados.siteId}</name>\n    <Point>\n      <coordinates>${dados.lon},${dados.lat},0</coordinates>\n    </Point>\n  </Placemark>\n`;
+
+            // Adiciona as linhas direcionais baseadas no azimute
+            dados.setores.forEach(s => {
+                const destino = calcularDestino(dados.lat, dados.lon, s.azimute, dados.raio);
+                kml += `  <Placemark>\n    <name>Setor ${s.id} (Az ${s.azimute}°)</name>\n    <styleUrl>#estilo_setor_${s.id}</styleUrl>\n    <LineString>\n      <coordinates>\n        ${dados.lon},${dados.lat},0\n        ${destino.lon},${destino.lat},0\n      </coordinates>\n    </LineString>\n  </Placemark>\n`;
+            });
+
+            kml += `</Document>\n</kml>`;
+            return kml;
+        }
+
+        // Renderiza no elemento Canvas os vetores ativos mantendo fidelidade de cor
+        function desenharRadar(dados) {
+            const canvas = document.getElementById('radarCanvas');
+            const ctx = canvas.getContext('2d');
+            const centro = canvas.width / 2;
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Círculos concêntricos de referência
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 1;
+            for(let r = 50; r <= 130; r += 40) {
+                ctx.beginPath();
+                ctx.arc(centro, centro, r, 0, 2 * Math.PI);
+                ctx.stroke();
+            }
+
+            // Linha Guia Cruz (Norte-Sul / Leste-Oeste)
+            ctx.beginPath();
+            ctx.moveTo(centro, 20); ctx.lineTo(centro, canvas.height - 20);
+            ctx.moveTo(20, centro); ctx.lineTo(canvas.width - 20, centro);
+            ctx.stroke();
+
+            // Marcação do Norte ("N")
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = 'bold 12px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('N', centro, 15);
+
+            // Desenha apenas as antenas ativas usando suas respectivas cores HTML
+            dados.setores.forEach(s => {
+                const rad = ((s.azimute - 90) * Math.PI) / 180;
+                const raioDesenho = 130; 
+                const xFim = centro + raioDesenho * Math.cos(rad);
+                const yFim = centro + raioDesenho * Math.sin(rad);
+
+                ctx.strokeStyle = s.corHex;
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(centro, centro);
+                ctx.lineTo(xFim, yFim);
+                ctx.stroke();
+
+                // Identificador textual da antena na ponta do vetor geométrico
+                ctx.fillStyle = '#e2e8f0';
+                ctx.font = '10px sans-serif';
+                const xTexto = centro + (raioDesenho + 15) * Math.cos(rad);
+                const yTexto = centro + (raioDesenho + 15) * Math.sin(rad) + 4;
+                ctx.fillText(`S${s.id}`, xTexto, yTexto);
+            });
+
+            // Ponto central da estrutura
+            ctx.fillStyle = '#ef4444';
+            ctx.beginPath();
+            ctx.arc(centro, centro, 6, 0, 2 * Math.PI);
+            ctx.fill();
+        }
+
+        // Orquestra a execução da atualização visual da tela
+        function processarDados() {
+            const dados = obterDadosFormulario();
+            const kmlTexto = gerarKML(dados);
+            document.getElementById('kmlOutput').value = kmlTexto;
+            desenharRadar(dados);
+            return { dados, kmlTexto };
+        }
+
+        // Compacta o KML gerado dinamicamente usando a biblioteca JSZip com o nome de arquivo personalizado pelo usuário
+        function exportarKMZ() {
+            const { dados, kmlTexto } = processarDados();
+            
+            if (dados.setores.length === 0) {
+                alert("Aviso: Ative pelo menos 1 setor antes de realizar o download do KMZ!");
+                return;
+            }
+
+            const zip = new JSZip();
+            zip.file("doc.kml", kmlTexto);
+
+            zip.generateAsync({ type: "blob" }).then(function (content) {
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(content);
+                
+                // Trata a string para garantir que salve com a extensão limpa e correta
+                let nomeFinal = dados.nomeArquivo.trim().replace(/\.[^/.]+$/, "");
+                if(!nomeFinal) nomeFinal = "setores_claro";
+                
+                link.download = `${nomeFinal}.kmz`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            });
+        }
+
+        // Executa automaticamente uma primeira renderização de exemplo assim que a página carrega
+        window.onload = processarDados;
+    </script>
+</body>
+</html>
